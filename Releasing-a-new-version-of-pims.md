@@ -28,7 +28,7 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
     `twine upload dist/<name of package>.tar.gz`
 
-1. **For the actual release:** Wait for the regro-autotick-bot to file a PR at [conda forge](https://github.com/conda-forge/pims-feedstock) to update the conda recipe (it may take an hour or more). **Make sure the versions agree with setup.py**. 
+1. **For the actual release:** Wait for the regro-autotick-bot to file a PR at [conda forge](https://github.com/conda-forge/pims-feedstock) to update the conda recipe (it may take an hour or more). **Make sure the versions agree with setup.py**. While you're waiting, prepare your changes to the docs repository and draft a GitHub release (see below).
 
 2. **For a release candidate:** the bot will not create a PR. It's still a good idea to manually create a test PR at [conda forge](https://github.com/conda-forge/pims-feedstock); this will cause the automated CI tests to check that the conda package will build smoothly. **Don't merge** your release candidate PR!
     * Go to the [PyPI release page](https://pypi.org/project/pims/) and get the SHA256 hash of this release from the downloads page.
@@ -37,13 +37,17 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
 1. If all checks (including all automated tests on pims-feedstock) are positive, repeat, tagging an actual release and merging the pims-feedstock PR.
 
-1. Check the version of the `dev` docs [here](http://soft-matter.github.io/pims/dev/). If the content is up to date, but the new version you tagged is not listed at the top of the page, you need to restart the latest Travis build on the `master` branch. Go to the [list of branches on Travis](https://travis-ci.org/soft-matter/pims/branches), click on the build (e.g. "#1234 passed"), and then click "Restart build".
+1. Check the version of the `dev` docs [here](http://soft-matter.github.io/pims/dev/). If the content is up to date, but the new version you tagged is not listed at the top of the page, you need to restart the latest Travis build on the `master` branch. 
+    * Go to the [list of branches on Travis](https://travis-ci.org/soft-matter/pims/branches)
+    * Click on the build (e.g. "#1234 passed")
+    * If you see "Restart build", click that. Otherwise, under the "More options" menu, choose "Trigger build" and supply a brief description (e.g. "Rebuild docs for v0.5 release").
+    * Check the `dev` docs again. Even after the build is done, you may have to wait a minute for the change to propagate to the GitHub Pages web servers.
 
-1. Manually make some change on the [docs repository](https://github.com/soft-matter/soft-matter.github.io): 
-    * force-pull the docs repository (`git fetch --all`, `git reset --hard origin/master`)
-    * copy over the `dev` docs to a new version folder (e.g. `v0.3.1`)
-    * edit the redirect of the `stable` docs
+1. Manually make some changes to the [docs repository](https://github.com/soft-matter/soft-matter.github.io): 
+    * force-pull the docs repository (`git fetch --all`, `git reset --hard upstream/master`)
+    * copy over the `pims/dev` docs to a new version folder (e.g. `cp -r pims/dev pims/v0.5`)
+    * edit the redirect in `pims/stable/index.html` to point to the new version
     * edit `robots.txt` to keep old versions of the docs from appearing in search results
     * push the docs repository
 
-1. Draft and publish the release on GitHub.
+1. From soft-matter/pims repository's Releases page, draft and publish the release on GitHub. (To make it extra nice, you can use `pandoc` to convert the new release notes to Markdown: `pandoc -f rst -t markdown`.)
