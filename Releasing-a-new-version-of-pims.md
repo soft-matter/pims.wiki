@@ -2,7 +2,7 @@
 
 Releasing a new version of pims can be as simple as using the `twine` tool to put the distribution on PyPI, and letting conda-forge build conda packages.
 
-In addition to needing push access to the soft-matter/pims repository, to complete the PyPI and conda-forge steps you (or someone you're working closely with) will need write access to [the PyPI page](https://pypi.org/project/PIMS/) and the [conda-forge/pims-feedstock repository](https://github.com/conda-forge/pims-feedstock). Other maintainers of pims can grant those privileges.
+In addition to needing push access to the soft-matter/pims repository, to complete the PyPI and conda-forge steps you (or someone you're working with closely) will need write access to [the PyPI page](https://pypi.org/project/PIMS/) and the [conda-forge/pims-feedstock repository](https://github.com/conda-forge/pims-feedstock). Other maintainers of pims can grant those privileges.
 
 # Checklist
 1. Make sure all issues tagged with the release's milestone are closed or moved to a future milestone.
@@ -32,7 +32,7 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
 2. **For a release candidate:** the bot will not create a PR. It's still a good idea to manually create a test PR at [conda forge](https://github.com/conda-forge/pims-feedstock); this will cause the automated CI tests to check that the conda package will build smoothly. **Don't merge** your release candidate PR!
     * Go to the [PyPI release page](https://pypi.org/project/pims/) and get the SHA256 hash of this release from the downloads page.
-    * Create a pull request **from your fork or soft-matter's fork** of the [conda forge feedstock](https://github.com/conda-forge/pims-feedstock), updating `recipe/meta.yaml` with information from the PyPI release.
+    * Create a pull request **from your fork** of the [conda forge feedstock](https://github.com/conda-forge/pims-feedstock), updating `recipe/meta.yaml` with information from the PyPI release. (You can use the fork soft-matter/pims-feedstock instead of your own fork, but then you will not get to try out the conda-forge's re-render bot.) 
     * As you are creating the PR, follow the helpful checklist in the default PR message!
 
 1. If all checks (including all automated tests on pims-feedstock) are positive, repeat, tagging an actual release and merging the pims-feedstock PR.
