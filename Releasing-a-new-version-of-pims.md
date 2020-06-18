@@ -5,7 +5,6 @@ Releasing a new version of pims can be as simple as using the `twine` tool to pu
 # Checklist
 1. Make sure all issues tagged with the release's milestone are closed or moved to a future milestone.
 1. Make sure dependencies listed in `setup.py` are up to date, including their minimum versions. Make sure that all packages (i.e. subdirectories with required code) within pims are listed here.
-1. Update the link in the whatsnew doc page
 1. Tag a release candidate like `git tag v0.0.0rc1`.
 1. Push the tags to the `soft-matter/pims` repo.
 
