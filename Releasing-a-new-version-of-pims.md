@@ -1,5 +1,3 @@
-*Note: These are draft instructions that will be updated as we release v0.5.*
-
 Releasing a new version of pims can be as simple as using the `twine` tool to put the distribution on PyPI, and letting conda-forge build conda packages.
 
 In addition to needing push access to the soft-matter/pims repository, to complete the PyPI and conda-forge steps you (or someone you're working with closely) will need write access to [the PyPI page](https://pypi.org/project/PIMS/) and the [conda-forge/pims-feedstock repository](https://github.com/conda-forge/pims-feedstock). Other maintainers of pims can grant those privileges.
