@@ -26,7 +26,7 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
     `twine upload dist/<name of package>.tar.gz`
 
-1. **For the actual release:** Wait for the regro-autotick-bot to file a PR at [conda forge](https://github.com/conda-forge/pims-feedstock) to update the conda recipe (it may take an hour or more). **Make sure the versions agree with setup.py**. While you're waiting, prepare your changes to the docs repository and draft a GitHub release (see below).
+1. **For the actual release:** Wait for the regro-autotick-bot to file a PR at [conda forge](https://github.com/conda-forge/pims-feedstock) to update the conda recipe (it may take an hour or more). While you're waiting, prepare your changes to the docs repository and draft a GitHub release (see below). **Once the PR is created, if there were any changes to the requirements and their versions in `setup.py`, make sure those are reflected in `meta.yaml`**. You can make changes by pushing to the bot's branch of the feedstock repository.
 
 2. **For a release candidate:** the bot will not create a PR. It's still a good idea to manually create a test PR at [conda forge](https://github.com/conda-forge/pims-feedstock); this will cause the automated CI tests to check that the conda package will build smoothly. **Don't merge** your release candidate PR!
     * Go to the [PyPI release page](https://pypi.org/project/pims/) and get the SHA256 hash of this release from the downloads page.
