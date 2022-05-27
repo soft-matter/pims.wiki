@@ -10,8 +10,6 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
     `git push upstream --tags`
 
-1. Install pypandoc, which renders the README.
-
 1. Reinstall pims locally to ensure that the version number is updated by versioneer.
 
     `python setup.py develop`
