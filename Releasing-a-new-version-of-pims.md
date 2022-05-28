@@ -18,6 +18,8 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
     `python setup.py sdist`
 
+1. Currently, you will need to build the docs yourself locally and upload them (until we fix the GitHub workflow). Therefore you should try building the docs yourself: run `make -C doc html` and then view the site in `doc/build/html/index.html`. Check especially that the version in the page header is as expected.
+
 1. Install [twine](https://github.com/pypa/twine) to register and upload the source distribution to PyPI. You need to be a maintainer or owner of pims on PyPI; you can ask an existing owner to add you.
 
 1. Register and upload the source distribution, compressed as zip and as tarball.
@@ -33,17 +35,11 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
 1. If all checks (including all automated tests on pims-feedstock) are positive, repeat, tagging an actual release and merging the pims-feedstock PR.
 
-1. Check the version of the `dev` docs [here](http://soft-matter.github.io/pims/dev/). If the content is up to date, but the new version you tagged is not listed at the top of the page, you need to restart the latest Travis build on the `master` branch. 
-    * Go to the [list of branches on Travis](https://travis-ci.org/soft-matter/pims/branches)
-    * Click on the build (e.g. "#1234 passed")
-    * If you see "Restart build", click that. Otherwise, under the "More options" menu, choose "Trigger build" and supply a brief description (e.g. "Rebuild docs for v0.5 release").
-    * Check the `dev` docs again. Even after the build is done, you may have to wait a minute for the change to propagate to the GitHub Pages web servers.
-
 1. Manually make some changes to the [docs repository](https://github.com/soft-matter/soft-matter.github.io): 
     * force-pull the docs repository (`git fetch --all`, `git reset --hard upstream/master`)
-    * copy over the `pims/dev` docs to a new version folder (e.g. `cp -r pims/dev pims/v0.5`)
+    * copy over your locally-built docs (see above) to a new version folder (e.g. `cp -r pims/dev pims/v0.5`)
     * edit the redirect in `pims/stable/index.html` to point to the new version
     * edit `robots.txt` to keep old versions of the docs from appearing in search results
     * push the docs repository
 
-1. From soft-matter/pims repository's Releases page, draft and publish the release on GitHub. (To make it extra nice, you can use `pandoc` to convert the new release notes to Markdown: `pandoc -f rst -t markdown`.)
+1. From soft-matter/pims repository's Releases page, draft and publish the release on GitHub. (To make it extra nice, you can use `pandoc` to convert the new release notes to Markdown: `pandoc -f rst -t markdown doc/source/release_notes.rst | less`.)
