@@ -37,7 +37,7 @@ In addition to needing push access to the soft-matter/pims repository, to comple
 
 1. Manually make some changes to the [docs repository](https://github.com/soft-matter/soft-matter.github.io): 
     * force-pull the docs repository (`git fetch --all`, `git reset --hard upstream/master`)
-    * copy over your locally-built docs (see above) to a new version folder (e.g. `cp -r pims/dev pims/v0.5`)
+    * copy over your locally-built docs (see above) to a new version folder (e.g. `pims/v0.5`)
     * edit the redirect in `pims/stable/index.html` to point to the new version
     * edit `robots.txt` to keep old versions of the docs from appearing in search results
     * push the docs repository
